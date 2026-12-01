@@ -28,13 +28,13 @@ The trusted comment carries `timestamp:<unix time>`. Reject a file older than th
 
 The selection lives in [`ingrest/bots.json`](../ingrest/bots.json): each bot id from the catalog with its categories and the exact sources (type, URL, selector) we download. The build reads only this file, never the upstream catalog, so a catalog change cannot add a source.
 
-- Search engines: Google (crawlers, inspection tool, feed fetcher, site verification), Bing, Apple, DuckDuckGo, Mojeek, Yandex (IPv4)
+- Search engines: Google (crawlers, inspection tool, feed fetcher, site verification, AdsBot, AdSense, Safety), Bing, Apple, DuckDuckGo, Mojeek, Yandex (IPv4)
 - AI crawlers and fetchers: Anthropic, OpenAI, Perplexity, DuckAssist, Common Crawl
 - Link previews: Bing and Microsoft previews, Telegram
 - Uptime monitors: UptimeRobot, Better Stack, Pingdom, StatusCake, Checkly, Sentry
 - Webhooks: GitHub, Stripe
 
-Left out on purpose: lists that cover a whole cloud or company network rather than a bot (Cloudflare, AWS Route 53 health checks, Meta, New Relic on a shared S3 bucket), scanners (Censys), SEO and ad bots, small bots nobody vouches for. Yandex publishes no ranges and `yandex.com` has no DNSSEC, so this check trusts the runner's resolver: its robots are found by reverse DNS instead. The build takes the IPv4 networks announced by Yandex's own AS13238 (RIPEstat; Yandex Cloud is a separate AS), checks 16 addresses in every /24, and keeps a /24 only if two addresses have a plain `*.spider.yandex.com` name (no CNAME) that resolves back to them. More than 1% failed lookups fail the source, so the previous ranges stay instead of a partial result. IPv6 is too large to sample, so Yandex over IPv6 is not covered. Baidu and Seznam are not listed yet.
+Left out on purpose: lists that cover a whole cloud or company network rather than a bot (Cloudflare, AWS Route 53 health checks, Meta, New Relic on a shared S3 bucket), scanners (Censys), third-party SEO and ad bots, small bots nobody vouches for. Yandex publishes no ranges and `yandex.com` has no DNSSEC, so this check trusts the runner's resolver: its robots are found by reverse DNS instead. The build takes the IPv4 networks announced by Yandex's own AS13238 (RIPEstat; Yandex Cloud is a separate AS), checks 16 addresses in every /24, and keeps a /24 only if two addresses have a plain `*.spider.yandex.com` name (no CNAME) that resolves back to them. More than 1% failed lookups fail the source, so the previous ranges stay instead of a partial result. IPv6 is too large to sample, so Yandex over IPv6 is not covered. Baidu and Seznam are not listed yet.
 
 ## How a build stays trustworthy
 
