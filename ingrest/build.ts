@@ -39,11 +39,18 @@ const previous: Output | undefined =
 const { bots, problems: catalogProblems } = loadBots();
 problems.push(...catalogProblems);
 
+function headers(url: string): Record<string, string> {
+  const out: Record<string, string> = { "user-agent": "trusted-bots-builder (+https://github.com/ingrest-dev/trusted-bots)" };
+  const token = process.env.GH_TOKEN;
+  if (token && new URL(url).origin === "https://api.github.com") out.authorization = `Bearer ${token}`;
+  return out;
+}
+
 async function download(url: string): Promise<string> {
   const res = await fetch(url, {
     redirect: "error",
     signal: AbortSignal.timeout(30_000),
-    headers: { "user-agent": "trusted-bots-builder (+https://github.com/ingrest-dev/trusted-bots)" },
+    headers: headers(url),
   });
   if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
   const max = 4 << 20;
