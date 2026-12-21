@@ -20,6 +20,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-24.04
+    environment: publish
     timeout-minutes: 45
     env:
       GH_TOKEN: ${{ github.token }}
